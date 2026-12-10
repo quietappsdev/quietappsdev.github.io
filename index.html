@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex Music · Quiet Apps</title>
+<meta name="description" content="Vortex Music: kendi müzik dosyaların için ücretsiz, açık kaynaklı, çevrimdışı Android müzik çalar. · A free, open-source, offline Android music player for your own files.">
+<meta name="theme-color" content="#0b0d0a">
+<style>
+:root{
+  --bg:#0b0d0a; --bg2:#12150f; --line:#262b21;
+  --cream:#f3e8dc; --cream2:rgba(243,232,220,.68); --cream3:rgba(243,232,220,.42);
+  --sage:#a3b18a; --sage-d:#7f8e68;
+  --neon:#8b5cf6; --neon2:#38bdf8;
+  --r:18px;
+  --font: "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+
+/* üst çubuk */
+header{position:sticky;top:0;z-index:5;background:rgba(11,13,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.2px}
+.brand b{color:var(--sage);font-weight:600}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--cream2);font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--cream);color:#14170f;font-weight:600}
+
+/* kahraman alan */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{color:var(--sage);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 18px;font-weight:700;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--cream2);max-width:30em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;border:1.5px solid var(--sage)}
+.btn.main{background:var(--sage);color:#12150e}
+.btn.main:hover{background:#b5c39c}
+.btn.ghost:hover{background:rgba(163,177,138,.12)}
+.note{margin:16px 0 0;color:var(--cream3);font-size:14px}
+
+/* telefon çerçevesi */
+.phone{position:relative;width:min(270px,100%);aspect-ratio:9/19;border-radius:38px;border:7px solid #1b1f17;background:#07080a;box-shadow:0 30px 80px -20px rgba(139,92,246,.45),0 0 0 1px #2c3226;overflow:hidden;margin:0 auto}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--cream3);font-size:13px;background:
+  radial-gradient(120% 70% at 50% 0%,rgba(139,92,246,.35),transparent 60%),
+  radial-gradient(90% 60% at 100% 100%,rgba(56,189,248,.22),transparent 60%),#0a0814}
+.hero .phone{transform:rotate(3deg)}
+
+/* bölümler */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0 0 14px;letter-spacing:-.015em}
+.sub{color:var(--cream2);max-width:36em;margin:0 0 36px;font-size:18px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:28px 0}
+.feat:nth-of-type(even) .copy{order:2}
+.copy h3{font-size:26px;margin:0 0 10px;line-height:1.2}
+.copy p{color:var(--cream2);margin:0 0 10px;font-size:17px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);border:1px solid var(--sage-d);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact{border:1px solid var(--line);background:var(--bg2);border-radius:var(--r);padding:22px}
+.fact b{display:block;font-size:30px;color:var(--sage);line-height:1.1;margin-bottom:6px}
+.fact span{color:var(--cream2);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border:1px solid var(--line);background:var(--bg2);border-radius:var(--r);padding:18px 20px 18px 62px;position:relative;color:var(--cream2)}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#12150e;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--cream)}
+.made{max-width:42em;color:var(--cream2);font-size:18px}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--cream3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--cream2)}
+
+@media (max-width:820px){
+  .hero{padding-top:36px}
+  .hero .wrap,.feat{grid-template-columns:1fr;gap:28px}
+  .feat:nth-of-type(even) .copy{order:0}
+  .hero .phone{transform:none}
+  .facts{grid-template-columns:1fr}
+  .phone{width:min(240px,70vw)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Quiet Apps">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="29" fill="none" stroke="#f3e8dc" stroke-width="13"/><polygon points="46,51 62,51 87,77 74,77" fill="#a3b18a"/></svg>
+      <span>Quiet <b>Apps</b></span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="tr" aria-pressed="true">TR</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-tr="Android için müzik çalar" data-en="Music player for Android">Android için müzik çalar</p>
+      <h1>Vortex Music</h1>
+      <p class="lead" data-tr="Kendi müzik dosyaların için ücretsiz ve açık kaynaklı çalar. Kulaklığına göre ayar yapan kendi ses motoruyla." data-en="A free, open-source player for your own music files, with its own sound engine that can adjust to your headphones.">Kendi müzik dosyaların için ücretsiz ve açık kaynaklı çalar. Kulaklığına göre ayar yapan kendi ses motoruyla.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/ademgubut1881-ops/VORTEX-MUSIC/releases/latest" data-tr="Son sürümü indir" data-en="Download latest">Son sürümü indir</a>
+        <a class="btn ghost" href="https://github.com/ademgubut1881-ops/VORTEX-MUSIC" data-tr="Kaynak kodu" data-en="Source code">Kaynak kodu</a>
+      </div>
+      <p class="note" data-tr="Beta sürümü · Android 8 ve üzeri · GPL-3.0" data-en="Beta · Android 8 and up · GPL-3.0">Beta sürümü · Android 8 ve üzeri · GPL-3.0</p>
+    </div>
+    <div class="phone"><div class="slot" data-tr="Ana ekran görüntüsü buraya" data-en="Home screenshot goes here">Ana ekran görüntüsü buraya</div></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-tr="Ne yapar?" data-en="What it does">Ne yapar?</h2>
+    <p class="sub" data-tr="Telefonundaki müziği çalar, düzenler ve kulağına göre ayarlar." data-en="It plays, organizes and tunes the music already on your phone.">Telefonundaki müziği çalar, düzenler ve kulağına göre ayarlar.</p>
+
+    <div class="feat">
+      <div class="copy">
+        <span class="tag" data-tr="Yeni" data-en="New">Yeni</span>
+        <h3 data-tr="Kulaklığına göre ses" data-en="Sound tuned to your headphones">Kulaklığına göre ses</h3>
+        <p data-tr="600 kulaklık modeli içinde arayıp modelini seç, tek dokunuşla uygula. Düzeltme gücünü kendin ayarla, beğenmezsen kaldır." data-en="Search 600 headphone models, pick yours and apply it with one tap. Set the correction strength yourself, remove it if you don't like it.">600 kulaklık modeli içinde arayıp modelini seç, tek dokunuşla uygula. Düzeltme gücünü kendin ayarla, beğenmezsen kaldır.</p>
+        <p data-tr="Profiller OPRA veritabanından gelir (CC BY-SA 4.0)." data-en="Profiles come from the OPRA database (CC BY-SA 4.0).">Profiller OPRA veritabanından gelir (CC BY-SA 4.0).</p>
+      </div>
+      <div class="phone"><div class="slot" data-tr="Kulaklık profili ekranı" data-en="Headphone profile screen">Kulaklık profili ekranı</div></div>
+    </div>
+
+    <div class="feat">
+      <div class="copy">
+        <h3 data-tr="Kendi ses motoru" data-en="Its own audio engine">Kendi ses motoru</h3>
+        <p data-tr="10 bantlı ekolayzır, Saf mod, bas ve genişlik ayarı, şarkılar arası ses dengeleme. Telefonun ses efektlerine bağlı değil." data-en="10-band equalizer, Pure mode, bass and width controls, automatic level matching. It doesn't depend on your phone's sound effects.">10 bantlı ekolayzır, Saf mod, bas ve genişlik ayarı, şarkılar arası ses dengeleme. Telefonun ses efektlerine bağlı değil.</p>
+      </div>
+      <div class="phone"><div class="slot" data-tr="Ekolayzır ekranı" data-en="Equalizer screen">Ekolayzır ekranı</div></div>
+    </div>
+
+    <div class="feat">
+      <div class="copy">
+        <h3 data-tr="Kütüphanen, senin düzeninle" data-en="Your library, your order">Kütüphanen, senin düzeninle</h3>
+        <p data-tr="Hangi klasörlerin çalınacağını sen seç. Klasörleri sabitle, sürükleyip sırala, şarkıyı kaydırarak klasöre ekle." data-en="Choose which folders are included. Pin folders, drag to reorder, swipe a song to add it to a folder.">Hangi klasörlerin çalınacağını sen seç. Klasörleri sabitle, sürükleyip sırala, şarkıyı kaydırarak klasöre ekle.</p>
+      </div>
+      <div class="phone"><div class="slot" data-tr="Klasörler ekranı" data-en="Folders screen">Klasörler ekranı</div></div>
+    </div>
+
+    <div class="feat">
+      <div class="copy">
+        <h3 data-tr="Kendi görünümün" data-en="Your own look">Kendi görünümün</h3>
+        <p data-tr="Birçok tema, neon arka plan stilleri ve yoğunluk ayarı. Ana ekran bölümlerini gizle ya da yeniden sırala." data-en="Many themes, neon background styles and an intensity setting. Hide or reorder the home sections.">Birçok tema, neon arka plan stilleri ve yoğunluk ayarı. Ana ekran bölümlerini gizle ya da yeniden sırala.</p>
+      </div>
+      <div class="phone"><div class="slot" data-tr="Temalar ekranı" data-en="Themes screen">Temalar ekranı</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="wrap">
+    <h2 data-tr="Kısaca" data-en="In short">Kısaca</h2>
+    <div class="facts">
+      <div class="fact"><b data-tr="Çevrimdışı" data-en="Offline">Çevrimdışı</b><span data-tr="İnternet izni istemez." data-en="It asks for no internet permission.">İnternet izni istemez.</span></div>
+      <div class="fact"><b data-tr="Açık kaynak" data-en="Open source">Açık kaynak</b><span data-tr="GPL-3.0 lisansı, kodun hepsi GitHub'da." data-en="GPL-3.0 license, all the code is on GitHub.">GPL-3.0 lisansı, kodun hepsi GitHub'da.</span></div>
+      <div class="fact"><b data-tr="TR · EN" data-en="EN · TR">TR · EN</b><span data-tr="Arayüz Türkçe ve İngilizce." data-en="Interface in Turkish and English.">Arayüz Türkçe ve İngilizce.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <h2 data-tr="Nasıl indirilir?" data-en="How to get it">Nasıl indirilir?</h2>
+    <ol class="steps">
+      <li><b data-tr="GitHub'dan indir." data-en="Download from GitHub.">GitHub'dan indir.</b> <span data-tr="Sürümler sayfasından en son .apk dosyasını al." data-en="Take the latest .apk from the Releases page.">Sürümler sayfasından en son .apk dosyasını al.</span></li>
+      <li><b data-tr="Kur." data-en="Install it.">Kur.</b> <span data-tr="Telefon bilinmeyen kaynaktan kurulum için izin isteyebilir." data-en="Your phone may ask for permission to install from an unknown source.">Telefon bilinmeyen kaynaktan kurulum için izin isteyebilir.</span></li>
+      <li><b data-tr="Güncel kal." data-en="Stay up to date.">Güncel kal.</b> <span data-tr="Obtainium ile GitHub'daki yeni sürümleri otomatik takip edebilirsin." data-en="Obtainium can follow new GitHub releases for you.">Obtainium ile GitHub'daki yeni sürümleri otomatik takip edebilirsin.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="made">
+  <div class="wrap">
+    <h2 data-tr="Nasıl yapıldı?" data-en="How it's made">Nasıl yapıldı?</h2>
+    <p class="made" data-tr="Vortex Music, telefonla ve tek kişi tarafından, bir yapay zekâ asistanının (Claude) yardımıyla geliştiriliyor. Her özellik yayından önce geliştiricinin kendi telefonunda ve kulağında denenir. Hata bulursan GitHub'da bildir, çok işe yarar." data-en="Vortex Music is built by one person, on a phone, with the help of an AI assistant (Claude). Every feature is tried on the developer's own phone and ears before release. If you find a bug, please report it on GitHub.">Vortex Music, telefonla ve tek kişi tarafından, bir yapay zekâ asistanının (Claude) yardımıyla geliştiriliyor. Her özellik yayından önce geliştiricinin kendi telefonunda ve kulağında denenir. Hata bulursan GitHub'da bildir, çok işe yarar.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Quiet Apps · <span data-tr="Tasarımı gereği. Sessiz." data-en="Quiet by design.">Tasarımı gereği. Sessiz.</span></span>
+    <span><a href="https://github.com/ademgubut1881-ops/VORTEX-MUSIC/issues" data-tr="Hata bildir" data-en="Report a bug">Hata bildir</a> · <span data-tr="Bu sayfa çerez ve takip aracı kullanmaz." data-en="This page uses no cookies or trackers.">Bu sayfa çerez ve takip aracı kullanmaz.</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='qa_lang';
+  function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function set(l){
+    document.documentElement.lang=l;
+    var nodes=document.querySelectorAll('[data-tr]');
+    for(var i=0;i<nodes.length;i++){var t=nodes[i].getAttribute('data-'+l);if(t!==null)nodes[i].textContent=t;}
+    var b=document.querySelectorAll('.lang button');
+    for(var j=0;j<b.length;j++)b[j].setAttribute('aria-pressed',b[j].getAttribute('data-l')===l?'true':'false');
+  }
+  var l=saved()||((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en');
+  set(l);
+  var bs=document.querySelectorAll('.lang button');
+  for(var k=0;k<bs.length;k++)bs[k].addEventListener('click',function(){var v=this.getAttribute('data-l');save(v);set(v);});
+})();
+</script>
+</body>
+</html>
