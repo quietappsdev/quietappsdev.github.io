@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vortex Music · Quiet Apps</title>
 <meta name="description" content="Vortex Music: kendi müzik dosyaların için ücretsiz, açık kaynaklı, çevrimdışı Android müzik çalar. · A free, open-source, offline Android music player for your own files.">
-<meta name="theme-color" content="#0b0d0a">
+<meta name="theme-color" content="#0a0912">
 <style>
 :root{
-  --bg:#0b0d0a; --bg2:#12150f; --line:#262b21;
+  --bg:#0a0912; --bg2:#13112a; --line:#2b2750;
   --cream:#f3e8dc; --cream2:rgba(243,232,220,.68); --cream3:rgba(243,232,220,.42);
-  --sage:#a3b18a; --sage-d:#7f8e68;
+  --sage:#b3a6ff; --sage-d:#7d68e6;
   --neon:#8b5cf6; --neon2:#38bdf8;
   --r:18px;
   --font: "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -47,7 +47,7 @@ h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 18px;font-weight:7
 .note{margin:16px 0 0;color:var(--cream3);font-size:14px}
 
 /* telefon çerçevesi */
-.phone{position:relative;width:min(270px,100%);aspect-ratio:9/19;border-radius:38px;border:7px solid #1b1f17;background:#07080a;box-shadow:0 30px 80px -20px rgba(139,92,246,.45),0 0 0 1px #2c3226;overflow:hidden;margin:0 auto}
+.phone{position:relative;width:min(270px,100%);aspect-ratio:9/19;border-radius:38px;border:7px solid #241f4a;background:#07060f;box-shadow:0 30px 80px -20px rgba(139,92,246,.45),0 0 0 1px #3a3470;overflow:hidden;margin:0 auto}
 .phone img{width:100%;height:100%;object-fit:cover;display:block}
 .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--cream3);font-size:13px;background:
   radial-gradient(120% 70% at 50% 0%,rgba(139,92,246,.35),transparent 60%),
@@ -70,7 +70,7 @@ h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0 0 14px;letter-spaci
 .fact span{color:var(--cream2);font-size:15px}
 .steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none;margin:0}
 .steps li{counter-increment:s;border:1px solid var(--line);background:var(--bg2);border-radius:var(--r);padding:18px 20px 18px 62px;position:relative;color:var(--cream2)}
-.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#12150e;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#0a0912;font-weight:700;display:flex;align-items:center;justify-content:center}
 .steps b{color:var(--cream)}
 .made{max-width:42em;color:var(--cream2);font-size:18px}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--cream3);font-size:14px}
@@ -92,7 +92,7 @@ footer a{color:var(--cream2)}
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Quiet Apps">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="29" fill="none" stroke="#f3e8dc" stroke-width="13"/><polygon points="46,51 62,51 87,77 74,77" fill="#a3b18a"/></svg>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="46" r="29" fill="none" stroke="#f3e8dc" stroke-width="13"/><polygon points="46,51 62,51 87,77 74,77" fill="#8c6eff"/></svg>
       <span>Quiet <b>Apps</b></span>
     </a>
     <div class="lang" role="group" aria-label="Language">
@@ -106,9 +106,9 @@ footer a{color:var(--cream2)}
 <div class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker" data-tr="Kendi müzik arşivin için" data-en="For your own music collection">Kendi müzik arşivin için</p>
+      <p class="kicker" data-tr="Telefonundaki müzikler için" data-en="For the music on your phone">Telefonundaki müzikler için</p>
       <h1>Vortex Music</h1>
-      <p class="lead" data-tr="Telefonundaki müzik dosyalarını düzenli çalar, sesi kulaklığına göre ayarlar. İnternetten şarkı açan bir yayın uygulaması değil: senin kendi müziğin için." data-en="It plays the music files on your phone in an organized way and tunes the sound to your headphones. Not a streaming app: it's for your own music.">Telefonundaki müzik dosyalarını düzenli çalar, sesi kulaklığına göre ayarlar. İnternetten şarkı açan bir yayın uygulaması değil: senin kendi müziğin için.</p>
+      <p class="lead" data-tr="Telefonundaki şarkıları çalan, kulaklığına göre ayar yapabilen bir müzik çalar. İnternetten şarkı açmaz; müziği sen getirirsin." data-en="A music player for the songs on your phone, with sound settings that can match your headphones. It doesn't stream from the internet; you bring the music.">Telefonundaki şarkıları çalan, kulaklığına göre ayar yapabilen bir müzik çalar. İnternetten şarkı açmaz; müziği sen getirirsin.</p>
       <div class="btns">
         <a class="btn main" href="https://github.com/ademgubut1881-ops/VORTEX-MUSIC/releases/latest" data-tr="Son sürümü indir" data-en="Download latest">Son sürümü indir</a>
         <a class="btn ghost" href="https://github.com/ademgubut1881-ops/VORTEX-MUSIC" data-tr="Kaynak kodu" data-en="Source code">Kaynak kodu</a>
@@ -121,14 +121,14 @@ footer a{color:var(--cream2)}
 
 <section id="who">
   <div class="wrap">
-    <h2 data-tr="Kimin için?" data-en="Who is it for?">Kimin için?</h2>
-    <p class="sub" data-tr="Telefonunda kendi müzik dosyaları olan herkes için." data-en="For anyone who keeps their own music files on a phone.">Telefonunda kendi müzik dosyaları olan herkes için.</p>
+    <h2 data-tr="Vortex ne işe yarar?" data-en="What is Vortex for?">Vortex ne işe yarar?</h2>
+    <p class="sub" data-tr="Telefonuna indirdiğin ya da attığın şarkıları (MP3, FLAC gibi) çalar. Spotify ya da YouTube Music gibi internetten şarkı açmaz." data-en="It plays the songs you've downloaded or copied to your phone (MP3, FLAC and so on). Unlike Spotify or YouTube Music, it doesn't stream songs from the internet.">Telefonuna indirdiğin ya da attığın şarkıları (MP3, FLAC gibi) çalar. Spotify ya da YouTube Music gibi internetten şarkı açmaz.</p>
     <div class="facts who">
-      <div class="fact"><b data-tr="Arşivi olanlar" data-en="People with a collection">Arşivi olanlar</b><span data-tr="İndirdiğin, aktardığın, yıllardır topladığın şarkılar telefonundaysa: hepsi tek yerde, senin düzenine göre." data-en="If the songs you downloaded, copied and collected over the years live on your phone: all in one place, in your order.">İndirdiğin, aktardığın, yıllardır topladığın şarkılar telefonundaysa: hepsi tek yerde, senin düzenine göre.</span></div>
-      <div class="fact"><b data-tr="Kulaklığına özen gösterenler" data-en="People who care about their headphones">Kulaklığına özen gösterenler</b><span data-tr="Modelini seç, çalar sesi ona göre düzeltsin. Beğenmezsen tek dokunuşla kapat." data-en="Pick your model and the player corrects the sound for it. Switch it off with one tap if you don't like it.">Modelini seç, çalar sesi ona göre düzeltsin. Beğenmezsen tek dokunuşla kapat.</span></div>
-      <div class="fact"><b data-tr="Düzeni sevenler" data-en="People who like order">Düzeni sevenler</b><span data-tr="Klasörleri seç ve sırala, uyku zamanlayıcı kur, şarkı sözlerini oku." data-en="Choose and reorder folders, set a sleep timer, read lyrics.">Klasörleri seç ve sırala, uyku zamanlayıcı kur, şarkı sözlerini oku.</span></div>
+      <div class="fact"><b data-tr="Şarkılarını dinlemek için" data-en="To listen to your songs">Şarkılarını dinlemek için</b><span data-tr="Telefonundaki müzikleri hesap açmadan, sade bir ekranda çal. Albüm, sanatçı ve klasöre göre bul." data-en="Play the music on your phone without opening an account, on a clean screen. Find songs by album, artist or folder.">Telefonundaki müzikleri hesap açmadan, sade bir ekranda çal. Albüm, sanatçı ve klasöre göre bul.</span></div>
+      <div class="fact"><b data-tr="Kulaklığına uygun dinlemek için" data-en="To match your headphones">Kulaklığına uygun dinlemek için</b><span data-tr="Kulaklık modelini seç, ses ona göre ayarlansın. Beğenmezsen tek dokunuşla kapat." data-en="Pick your headphone model and the sound is adjusted for it. Switch it off with one tap if you don't like it.">Kulaklık modelini seç, ses ona göre ayarlansın. Beğenmezsen tek dokunuşla kapat.</span></div>
+      <div class="fact"><b data-tr="Müziğini düzenli tutmak için" data-en="To keep your music tidy">Müziğini düzenli tutmak için</b><span data-tr="Hangi klasörlerin görüneceğini seç, sırala. Uyku zamanlayıcı kur, şarkı sözlerini oku." data-en="Choose which folders show up and reorder them. Set a sleep timer and read lyrics.">Hangi klasörlerin görüneceğini seç, sırala. Uyku zamanlayıcı kur, şarkı sözlerini oku.</span></div>
     </div>
-    <p class="note" data-tr="Vortex bir yayın uygulaması değil: internetten şarkı açmaz. Müziği sen getirirsin." data-en="Vortex is not a streaming app: it doesn't play songs from the internet. You bring the music.">Vortex bir yayın uygulaması değil: internetten şarkı açmaz. Müziği sen getirirsin.</p>
+    <p class="note" data-tr="Müziğini internetten açmak istiyorsan yayın uygulamaları sana daha uygun olur. Vortex, telefonunda kendi şarkıları olanlar için." data-en="If you want to stream music from the internet, a streaming app suits you better. Vortex is for people who have their own songs on the phone.">Müziğini internetten açmak istiyorsan yayın uygulamaları sana daha uygun olur. Vortex, telefonunda kendi şarkıları olanlar için.</p>
   </div>
 </section>
 
